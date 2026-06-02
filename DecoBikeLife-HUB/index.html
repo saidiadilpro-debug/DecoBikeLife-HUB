@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecoBikeLife HUB — Plateforme VIP</title>
+  <meta name="description" content="La plateforme exclusive DecoBikeLife HUB. Rejoins la communauté et accède aux avantages VIP.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>">
+</head>
+<body>
+
+<!-- PARTICLES CANVAS -->
+<canvas id="particles"></canvas>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===========================
+     NAVIGATION
+=========================== -->
+<nav>
+  <a class="nav-logo" onclick="navigate('home')" style="cursor:pointer">
+    🏍️ DECO<span>BIKE</span>LIFE
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')" data-page="home">Accueil</a></li>
+    <li><a onclick="navigate('vip')" data-page="vip">💎 VIP</a></li>
+    <li><a onclick="navigate('terms')" data-page="terms">CGU</a></li>
+    <li><a id="navDashBtn" onclick="navigate('dashboard')" style="display:none">Mon espace</a></li>
+    <li><a id="navAdminBtn" onclick="navigate('admin')" style="display:none;color:var(--vip-gold)">👑 Admin</a></li>
+    <li><a id="navLogoutBtn" onclick="handleLogout()" style="display:none;color:var(--danger)">Déconnexion</a></li>
+    <li><a id="navLoginBtn" onclick="openModal('login')" class="nav-btn">Connexion</a></li>
+  </ul>
+</nav>
+
+<!-- ===========================
+     PAGE: HOME
+=========================== -->
+<div id="page-home" class="page-active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Plateforme VIP Exclusive
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line1">DECO</span>
+        <span class="line2">BIKELIFE</span>
+        <span class="line3">H U B</span>
+      </h1>
+
+      <p class="hero-sub">
+        La plateforme exclusive pour les riders. Rejoins la communauté, accède aux ressources premium et vis l'expérience BikeLife à fond.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="openModal('register')">
+          🔥 Rejoindre maintenant
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="navigate('vip')">
+          💎 Voir les offres VIP
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-count="2400" data-suffix="+">0</span>
+          <span class="stat-label">Membres</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="98" data-suffix="%">0</span>
+          <span class="stat-label">Satisfaction</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="24" data-suffix="/7">0</span>
+          <span class="stat-label">Support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section style="padding: 5rem 2rem; background: linear-gradient(180deg, var(--bg-dark), #0a0505);">
+    <div class="section-header reveal">
+      <div class="section-tag">Fonctionnalités</div>
+      <h2 class="section-title">Pourquoi rejoindre <span>DecoBikeLife</span> ?</h2>
+      <p class="section-sub">Une plateforme pensée pour les passionnés de BikeLife, avec des accès exclusifs réservés aux membres VIP.</p>
+    </div>
+
+    <div class="features-grid" style="max-width:1100px;margin:0 auto;">
+      <div class="feature-card reveal">
+        <span class="feature-icon">🏍️</span>
+        <div class="feature-title">Communauté Exclusive</div>
+        <p class="feature-desc">Rejoins une communauté de riders passionnés. Partage, échange et progresse avec les meilleurs.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">💎</span>
+        <div class="feature-title">Accès VIP Premium</div>
+        <p class="feature-desc">Scripts exclusifs, ressources premium, accès anticipé aux nouveautés — réservés aux membres VIP.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🛡️</span>
+        <div class="feature-title">Plateforme Sécurisée</div>
+        <p class="feature-desc">Tes données sont protégées. Système anti-leak et protection des contenus exclusifs activés en permanence.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-title">Mises à jour régulières</div>
+        <p class="feature-desc">Le contenu est mis à jour régulièrement. Nouveaux scripts, nouvelles ressources, nouvelles fonctionnalités.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">📩</span>
+        <div class="feature-title">Support Direct</div>
+        <p class="feature-desc">Reçois des messages directs de l'équipe. Support personnalisé pour tous les membres VIP.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🔥</span>
+        <div class="feature-title">Accès Lifetime</div>
+        <p class="feature-desc">Une seule fois, pour toujours. L'offre Lifetime à 40€ te donne un accès permanent à tous les avantages.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP PREVIEW PRICING -->
+  <section class="pricing-section" style="padding: 5rem 2rem;">
+    <div class="section-header reveal">
+      <div class="section-tag">Tarifs</div>
+      <h2 class="section-title">Passe <span>VIP</span> dès aujourd'hui</h2>
+      <p class="section-sub">Choisis la formule qui te correspond. Annule à tout moment pour les abonnements.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <span class="plan-icon">⚡</span>
+        <div class="plan-name">Mensuel</div>
+        <div class="plan-price">
+          <span class="currency">€</span><span class="amount">5.99</span>
+        </div>
+        <div class="plan-period">par mois</div>
+        <ul class="plan-features">
+          <li>Accès VIP complet</li>
+          <li>Scripts exclusifs</li>
+          <li>Support prioritaire</li>
+          <li>Résiliable à tout moment</li>
+        </ul>
+        <button class="btn btn-outline" onclick="navigate('vip')" style="width:100%">Choisir ▸</button>
+      </div>
+
+      <div class="pricing-card reveal">
+        <span class="plan-icon">🔥</span>
+        <div class="plan-name">Trimestriel</div>
+        <div class="plan-price">
+          <span class="currency">€</span><span class="amount">13.99</span>
+        </div>
+        <div class="plan-period">tous les 3 mois</div>
+        <ul class="plan-features">
+          <li>Accès VIP complet</li>
+          <li>Scripts exclusifs</li>
+          <li>Support prioritaire</li>
+          <li>Économise vs mensuel</li>
+        </ul>
+        <button class="btn btn-outline" onclick="navigate('vip')" style="width:100%">Choisir ▸</button>
+      </div>
+
+      <div class="pricing-card featured reveal">
+        <div class="featured-badge">POPULAIRE</div>
+        <span class="plan-icon">💎</span>
+        <div class="plan-name">Annuel</div>
+        <div class="plan-price">
+          <span class="currency">€</span><span class="amount">20</span>
+        </div>
+        <div class="plan-period">par an · économise 52€</div>
+        <ul class="plan-features">
+          <li>Accès VIP complet</li>
+          <li>Tous les scripts</li>
+          <li>Support VIP dédié</li>
+          <li>Meilleur rapport qualité/prix</li>
+        </ul>
+        <button class="btn btn-primary" onclick="navigate('vip')" style="width:100%">Choisir ▸</button>
+      </div>
+
+      <div class="pricing-card lifetime reveal">
+        <span class="plan-icon">♾️</span>
+        <div class="plan-name">Lifetime</div>
+        <div class="plan-price">
+          <span class="currency" style="color:var(--vip-gold)">€</span><span class="amount" style="color:var(--vip-gold)">40</span>
+        </div>
+        <div class="plan-period">une seule fois — pour toujours</div>
+        <ul class="plan-features">
+          <li>Accès permanent illimité</li>
+          <li>Tous les scripts à vie</li>
+          <li>Support Lifetime</li>
+          <li>Toutes les futures mises à jour</li>
+        </ul>
+        <button class="btn btn-gold" onclick="navigate('vip')" style="width:100%">Obtenir ▸</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section style="padding:4rem 2rem;text-align:center;background:linear-gradient(135deg, rgba(255,69,0,0.08), rgba(255,140,0,0.04));">
+    <div class="reveal" style="max-width:600px;margin:0 auto;">
+      <h2 style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:800;color:var(--text);margin-bottom:1rem;">
+        Prêt à rejoindre<br><span style="color:var(--primary)">l'élite BikeLife ?</span>
+      </h2>
+      <p style="color:var(--text-muted);margin-bottom:2rem;font-size:1rem;line-height:1.6;">
+        Crée ton compte gratuitement et accède au HUB. Passe VIP pour débloquer tout le contenu exclusif.
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-lg" onclick="openModal('register')">Créer un compte gratuit</button>
+        <button class="btn btn-outline btn-lg" onclick="openModal('login')">Se connecter</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ===========================
+     PAGE: VIP
+=========================== -->
+<div id="page-vip" class="page-hidden">
+  <div class="page-hero">
+    <div class="section-tag">Offres exclusives</div>
+    <h1 class="page-hero-title">Passe <span>VIP</span></h1>
+    <p style="color:var(--text-muted);max-width:500px;margin:0 auto;line-height:1.6;">
+      Accède à tous les avantages exclusifs DecoBikeLife HUB. Paiement sécurisé via PayPal.
+    </p>
+  </div>
+
+  <div style="max-width:1100px;margin:0 auto;padding:0 2rem 5rem;">
+
+    <!-- WHAT YOU GET -->
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:2rem;margin-bottom:3rem;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:0.85rem;color:var(--primary);letter-spacing:2px;margin-bottom:1.5rem;">✦ CE QUE TU OBTIENS AVEC LE VIP</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;">
+        <div style="display:flex;align-items:flex-start;gap:10px;">
+          <span style="font-size:1.5rem;flex-shrink:0">🔓</span>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem">Scripts Exclusifs</div>
+            <p style="font-size:0.8rem;color:var(--text-muted)">Accès à tous les scripts réservés VIP</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;">
+          <span style="font-size:1.5rem;flex-shrink:0">💬</span>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem">Support Prioritaire</div>
+            <p style="font-size:0.8rem;color:var(--text-muted)">Réponse rapide via messages directs</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;">
+          <span style="font-size:1.5rem;flex-shrink:0">🆕</span>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem">Accès Anticipé</div>
+            <p style="font-size:0.8rem;color:var(--text-muted)">Nouveautés en avant-première</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;">
+          <span style="font-size:1.5rem;flex-shrink:0">🏆</span>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.3rem">Badge VIP</div>
+            <p style="font-size:0.8rem;color:var(--text-muted)">Statut visible dans ton profil</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICING CARDS -->
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <span class="plan-icon">⚡</span>
+        <div class="plan-name">Mensuel</div>
+        <div class="plan-price">
+          <span class="currency">€</span><span class="amount">5.99</span>
+        </div>
+        <div class="plan-period">par mois · renouvellement mensuel</div>
+        <ul class="plan-features">
+          <li>Accès VIP complet pendant 1 mois</li>
+          <li>Tous les scripts disponibles</li>
+          <li>Support prioritaire inclus</li>
+          <li>Résiliable à tout moment</li>
+        </ul>
+        <div class="paypal-wrap">
+          <button class="btn btn-primary" style="width:100%" onclick="purchaseVip('monthly')">
+            💳 Payer avec PayPal
+          </button>
+          <div class="paypal-note">🔒 Paiement sécurisé · 5.99€</div>
+        </div>
+      </div>
+
+      <div class="pricing-card">
+        <span class="plan-icon">🔥</span>
+        <div class="plan-name">Trimestriel</div>
+        <div class="plan-price">
+          <span class="currency">€</span><span class="amount">13.99</span>
+        </div>
+        <div class="plan-period">tous les 3 mois</div>
+        <ul class="plan-features">
+          <li>Accès VIP complet pendant 3 mois</li>
+          <li>Tous les scripts disponibles</li>
+          <li>Support prioritaire inclus</li>
+          <li>Économise par rapport au mensuel</li>
+        </ul>
+        <div class="paypal-wrap">
+          <button class="btn btn-primary" style="width:100%" onclick="purchaseVip('quarterly')">
+            💳 Payer avec PayPal
+          </button>
+          <div class="paypal-note">🔒 Paiement sécurisé · 13.99€</div>
+        </div>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="featured-badge">MEILLEUR CHOIX</div>
+        <span class="plan-icon">💎</span>
+        <div class="plan-name">Annuel</div>
+        <div class="plan-price">
+          <span class="currency">€</span><span class="amount">20</span>
+        </div>
+        <div class="plan-period">par an · soit 1.67€/mois</div>
+        <ul class="plan-features">
+          <li>Accès VIP complet pendant 1 an</li>
+          <li>Tous les scripts disponibles</li>
+          <li>Support VIP dédié</li>
+          <li>Économise 51.88€ vs mensuel</li>
+        </ul>
+        <div class="paypal-wrap">
+          <button class="btn btn-primary" style="width:100%;box-shadow:0 0 30px var(--primary-glow)" onclick="purchaseVip('annual')">
+            💳 Payer avec PayPal
+          </button>
+          <div class="paypal-note">🔒 Paiement sécurisé · 20€</div>
+        </div>
+      </div>
+
+      <div class="pricing-card lifetime">
+        <span class="plan-icon">♾️</span>
+        <div class="plan-name">Lifetime</div>
+        <div class="plan-price">
+          <span class="currency" style="color:var(--vip-gold)">€</span>
+          <span class="amount" style="color:var(--vip-gold)">40</span>
+        </div>
+        <div class="plan-period">une seule fois — accès permanent</div>
+        <ul class="plan-features">
+          <li>Accès VIP <strong style="color:var(--vip-gold)">à vie</strong></li>
+          <li>Tous les scripts pour toujours</li>
+          <li>Toutes les futures mises à jour</li>
+          <li>Support Lifetime garanti</li>
+        </ul>
+        <div class="paypal-wrap">
+          <button class="btn btn-gold" style="width:100%" onclick="purchaseVip('lifetime')">
+            💳 Payer avec PayPal
+          </button>
+          <div class="paypal-note">🔒 Paiement unique · 40€ · À vie</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAYPAL INFO -->
+    <div style="margin-top:2.5rem;background:rgba(0,100,255,0.06);border:1px solid rgba(0,100,255,0.2);border-radius:8px;padding:1.5rem;display:flex;align-items:flex-start;gap:1rem;">
+      <span style="font-size:2rem;flex-shrink:0">💳</span>
+      <div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;color:var(--text)">Paiement 100% sécurisé via PayPal</div>
+        <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;">
+          Tous les paiements sont traités de manière sécurisée via PayPal. Après le paiement, tu seras automatiquement redirigé vers le HUB et ton VIP sera activé. En cas de problème, contacte-nous via le HUB.
+        </p>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div style="margin-top:3rem;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:0.85rem;letter-spacing:2px;color:var(--text-muted);margin-bottom:1.5rem;">❓ QUESTIONS FRÉQUENTES</div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.2rem 1.5rem;">
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Que se passe-t-il après mon paiement ?</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Tu es automatiquement redirigé vers le HUB et ton VIP est activé instantanément.</p>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.2rem 1.5rem;">
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Puis-je résilier mon abonnement mensuel ?</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Oui, tu peux annuler à tout moment depuis ton compte PayPal. Ton accès reste actif jusqu'à la fin de la période payée.</p>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.2rem 1.5rem;">
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Le Lifetime c'est vraiment pour toujours ?</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Absolument. Un seul paiement de 40€ te donne accès au HUB pour toujours, y compris toutes les futures mises à jour.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /page-vip -->
+
+<!-- ===========================
+     PAGE: DASHBOARD
+=========================== -->
+<div id="page-dashboard" class="page-hidden">
+  <div style="padding-top:65px;">
+
+    <div class="dashboard-header">
+      <div class="user-info">
+        <div class="user-avatar" id="dash-initial">U</div>
+        <div>
+          <div class="user-name" id="dash-username">Utilisateur</div>
+          <div class="user-role">Membre DecoBikeLife HUB</div>
+        </div>
+        <span class="vip-badge no-vip" id="dash-vip-badge">Pas de VIP</span>
+      </div>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" onclick="navigate('vip')">💎 Passer VIP</button>
+        <button class="btn btn-outline btn-sm" onclick="handleLogout()">Déconnexion</button>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+
+      <!-- STATS CARDS -->
+      <div class="dash-grid" style="margin-bottom:2rem;">
+        <div class="dash-card">
+          <div class="dash-card-label">Membre depuis</div>
+          <div class="dash-card-value highlight" id="stat-member-since">—</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">Statut VIP</div>
+          <div class="dash-card-value" id="stat-vip-status">Aucun</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">Jours restants</div>
+          <div class="dash-card-value green" id="stat-days-left">—</div>
+        </div>
+      </div>
+
+      <!-- VIP SECTION -->
+      <div class="section-h2">👑 Mon VIP</div>
+      <div id="dash-vip-section" style="margin-bottom:2rem;"></div>
+
+      <!-- MESSAGES -->
+      <div class="section-h2">📩 Mes messages</div>
+      <div id="dash-messages" class="messages-list" style="margin-bottom:2rem;"></div>
+
+    </div>
+  </div>
+</div><!-- /page-dashboard -->
+
+<!-- ===========================
+     PAGE: ADMIN
+=========================== -->
+<div id="page-admin" class="page-hidden">
+  <div style="padding-top:65px;">
+
+    <div class="dashboard-header" style="background:linear-gradient(135deg, rgba(255,215,0,0.06), var(--bg-card));">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--vip-gold),#ff8c00);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">👑</div>
+        <div>
+          <div style="font-family:'Orbitron',sans-serif;font-weight:700;color:var(--vip-gold);">ADMIN PANEL</div>
+          <div style="font-size:0.75rem;color:var(--text-dim);font-family:'Share Tech Mono',monospace;">DecoBikeLife HUB — Accès Restreint</div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="handleLogout()" style="border-color:var(--danger);color:var(--danger)">Déconnexion</button>
+    </div>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-title">Navigation</div>
+        <ul class="admin-nav">
+          <li><button data-section="overview" onclick="renderAdminSection('overview')" class="active">📊 Vue d'ensemble</button></li>
+          <li><button data-section="users" onclick="renderAdminSection('users')">👥 Membres</button></li>
+          <li><button data-section="logs" onclick="renderAdminSection('logs')">📋 Logs</button></li>
+          <li><button data-section="messages" onclick="renderAdminSection('messages')">✉️ Messages</button></li>
+        </ul>
+      </aside>
+
+      <main class="admin-main" id="adminContent">
+        <!-- Rendered by JS -->
+      </main>
+    </div>
+
+  </div>
+</div><!-- /page-admin -->
+
+<!-- ===========================
+     PAGE: TERMS
+=========================== -->
+<div id="page-terms" class="page-hidden">
+  <div class="page-hero">
+    <div class="section-tag">Légal</div>
+    <h1 class="page-hero-title">Conditions <span>d'utilisation</span></h1>
+    <p style="color:var(--text-muted);">Dernière mise à jour : Juin 2025</p>
+  </div>
+
+  <div class="terms-content">
+
+    <h2>1. Acceptation des conditions</h2>
+    <p>En créant un compte sur DecoBikeLife HUB, tu acceptes pleinement et sans réserve les présentes conditions d'utilisation. Si tu n'acceptes pas ces conditions, tu ne dois pas utiliser la plateforme.</p>
+
+    <h2>2. Description du service</h2>
+    <p>DecoBikeLife HUB est une plateforme communautaire privée dédiée à la communauté BikeLife. Elle propose :</p>
+    <ul>
+      <li>Un accès à une communauté de riders</li>
+      <li>Des ressources et scripts exclusifs réservés aux membres VIP</li>
+      <li>Un système de messagerie interne</li>
+      <li>Des mises à jour régulières de contenu</li>
+    </ul>
+
+    <h2>3. Comptes utilisateurs</h2>
+    <p>Tu es responsable de la confidentialité de tes identifiants de connexion. Toute activité réalisée depuis ton compte est sous ta responsabilité. Tu t'engages à :</p>
+    <ul>
+      <li>Ne pas partager ton compte avec des tiers</li>
+      <li>Ne pas tenter d'accéder aux comptes d'autres utilisateurs</li>
+      <li>Fournir des informations exactes lors de l'inscription</li>
+      <li>Signaler immédiatement toute utilisation non autorisée de ton compte</li>
+    </ul>
+
+    <h2>4. Abonnements VIP et paiements</h2>
+    <p>DecoBikeLife HUB propose plusieurs formules d'abonnement VIP :</p>
+    <ul>
+      <li><strong>Mensuel :</strong> 5.99€/mois</li>
+      <li><strong>Trimestriel :</strong> 13.99€ tous les 3 mois</li>
+      <li><strong>Annuel :</strong> 20€ par an</li>
+      <li><strong>Lifetime :</strong> 40€ paiement unique, accès permanent</li>
+    </ul>
+    <p>Tous les paiements sont traités via PayPal. En effectuant un paiement, tu acceptes les conditions de PayPal. Les abonnements sont non remboursables sauf en cas d'erreur technique de notre part.</p>
+
+    <h2>5. Propriété intellectuelle</h2>
+    <p>Tout le contenu disponible sur DecoBikeLife HUB (scripts, ressources, textes, designs) est la propriété exclusive de DecoBikeLife HUB. Il est strictement interdit de :</p>
+    <ul>
+      <li>Copier, distribuer ou partager le contenu VIP en dehors de la plateforme</li>
+      <li>Revendre ou céder ton accès à des tiers</li>
+      <li>Utiliser le contenu à des fins commerciales sans autorisation écrite</li>
+      <li>Tenter de contourner les protections de la plateforme</li>
+    </ul>
+
+    <h2>6. Comportement interdit</h2>
+    <p>Il est formellement interdit sur DecoBikeLife HUB de :</p>
+    <ul>
+      <li>Harceler, menacer ou insulter d'autres membres</li>
+      <li>Tenter d'accéder au panel admin sans autorisation</li>
+      <li>Utiliser des scripts pour nuire à la plateforme ou ses membres</li>
+      <li>Créer plusieurs comptes pour contourner un ban</li>
+      <li>Partager des données personnelles d'autres membres sans leur consentement</li>
+    </ul>
+
+    <h2>7. Suspension et bannissement</h2>
+    <p>DecoBikeLife HUB se réserve le droit de suspendre ou bannir définitivement tout compte ne respectant pas les présentes conditions, sans préavis et sans remboursement. Les décisions de l'équipe d'administration sont définitives.</p>
+
+    <h2>8. Données personnelles</h2>
+    <p>Les données collectées (nom d'utilisateur, email, IP) sont utilisées uniquement pour le fonctionnement de la plateforme et ne sont jamais revendues à des tiers. Conformément au RGPD, tu as le droit de demander la suppression de ton compte et de tes données en contactant l'administration.</p>
+
+    <h2>9. Limitation de responsabilité</h2>
+    <p>DecoBikeLife HUB ne peut être tenu responsable de dommages directs ou indirects résultant de l'utilisation ou de l'impossibilité d'utiliser la plateforme. Le service est fourni "tel quel" sans garantie de disponibilité continue.</p>
+
+    <h2>10. Modifications des CGU</h2>
+    <p>Nous nous réservons le droit de modifier ces conditions à tout moment. Les utilisateurs seront notifiés des changements importants via la messagerie interne. La poursuite de l'utilisation de la plateforme après modification vaut acceptation des nouvelles conditions.</p>
+
+    <h2>11. Contact</h2>
+    <p>Pour toute question relative aux présentes conditions d'utilisation, contacte l'équipe DecoBikeLife HUB via le système de messagerie interne disponible dans ton espace membre.</p>
+
+    <div style="margin-top:3rem;padding:1.5rem;background:rgba(255,69,0,0.06);border:1px solid var(--border);border-radius:8px;text-align:center;">
+      <p style="font-size:0.85rem;color:var(--text-muted);">En utilisant DecoBikeLife HUB, tu confirmes avoir lu et accepté les présentes CGU.</p>
+      <button class="btn btn-primary" style="margin-top:1rem" onclick="openModal('register')">Créer un compte ▸</button>
+    </div>
+
+  </div>
+</div><!-- /page-terms -->
+
+<!-- ===========================
+     AUTH MODAL
+=========================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- LOGIN FORM -->
+    <div id="formLogin">
+      <div class="modal-title">🔐 Connexion</div>
+      <p class="modal-sub">Accède à ton espace DecoBikeLife HUB</p>
+
+      <div class="form-error" id="login-error"></div>
+
+      <div class="form-group">
+        <label class="form-label">Nom d'utilisateur</label>
+        <input class="form-input" id="login-username" type="text" placeholder="Ton pseudo...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mot de passe</label>
+        <input class="form-input" id="login-password" type="password" placeholder="••••••••">
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;margin-top:0.5rem" onclick="handleLogin()">
+        🔥 Se connecter
+      </button>
+
+      <div class="form-divider">ou</div>
+
+      <div class="form-footer">
+        Pas encore de compte ? <a onclick="openModal('register')">Créer un compte gratuitement</a>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="formRegister" style="display:none">
+      <div class="modal-title">🚀 Créer un compte</div>
+      <p class="modal-sub">Rejoins DecoBikeLife HUB — C'est gratuit !</p>
+
+      <div class="form-error" id="reg-error"></div>
+      <div class="form-success" id="reg-success"></div>
+
+      <div class="form-group">
+        <label class="form-label">Nom d'utilisateur</label>
+        <input class="form-input" id="reg-username" type="text" placeholder="Choisis un pseudo...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" id="reg-email" type="email" placeholder="ton@email.fr">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mot de passe</label>
+        <input class="form-input" id="reg-password" type="password" placeholder="Min. 6 caractères...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirmer le mot de passe</label>
+        <input class="form-input" id="reg-confirm" type="password" placeholder="Répète ton mot de passe...">
+      </div>
+
+      <p style="font-size:0.75rem;color:var(--text-dim);margin-bottom:1rem;">
+        En créant un compte, tu acceptes nos <a onclick="navigate('terms');closeModal()" style="color:var(--primary);cursor:pointer">conditions d'utilisation</a>.
+      </p>
+
+      <button class="btn btn-primary" style="width:100%" onclick="handleRegister()">
+        ✅ Créer mon compte
+      </button>
+
+      <div class="form-divider">ou</div>
+
+      <div class="form-footer">
+        Déjà un compte ? <a onclick="openModal('login')">Se connecter</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===========================
+     FOOTER
+=========================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" onclick="navigate('home')" style="cursor:pointer">
+        🏍️ DECO<span>BIKE</span>LIFE
+      </a>
+      <p class="footer-desc" style="margin-top:1rem;">
+        La plateforme VIP exclusive de la communauté BikeLife. Scripts, ressources et communauté premium.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a onclick="navigate('home')">Accueil</a></li>
+        <li><a onclick="navigate('vip')">Offres VIP</a></li>
+        <li><a onclick="openModal('register')">Créer un compte</a></li>
+        <li><a onclick="openModal('login')">Connexion</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <ul>
+        <li><a onclick="navigate('terms')">CGU</a></li>
+        <li><a onclick="navigate('terms')">Politique de confidentialité</a></li>
+        <li><a onclick="navigate('terms')">Remboursements</a></li>
+        <li><a onclick="navigate('terms')">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 DecoBikeLife HUB — Tous droits réservés</span>
+    <div class="footer-status">
+      <span class="status-dot"></span>
+      Tous les systèmes opérationnels
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
